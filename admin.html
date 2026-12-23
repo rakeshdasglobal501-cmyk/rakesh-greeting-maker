@@ -3,91 +3,33 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Greeting Maker | Admin Studio</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greeting Maker Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-background:#090b14;
-color:#fff;
-font-family:'Hind Siliguri',sans-serif;
-padding:20px;
-}
+body{margin:0;background:#090b14;color:white;font-family:'Hind Siliguri',sans-serif;padding:16px}
 .wrap{max-width:950px;margin:auto}
-header{
-padding:25px 10px;
-text-align:center;
-}
-h1{
-color:#d6b36a;
-font-size:30px;
-margin:0;
-}
+header{text-align:center;padding:25px 5px}
+h1{color:#d6b36a;font-size:30px;margin:0}
 header p{color:#aaa}
-section{
-background:linear-gradient(145deg,#171b2b,#101321);
-border:1px solid #d6b36a35;
-border-radius:20px;
-padding:22px;
-margin:20px 0;
-box-shadow:0 10px 35px #0005;
-}
+section{background:#151a2b;border:1px solid #d6b36a40;border-radius:18px;padding:20px;margin:18px 0}
 h2{color:#d6b36a;margin-top:0}
-label{display:block;margin:14px 0 6px;color:#ddd}
-input,textarea,select{
-width:100%;
-padding:13px;
-border-radius:10px;
-border:1px solid #44485b;
-background:#090d19;
-color:white;
-font:16px 'Hind Siliguri',sans-serif;
-}
-textarea{min-height:130px}
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-}
-button{
-background:#d6b36a;
-color:#101010;
-border:0;
-border-radius:10px;
-padding:12px 18px;
-font:600 16px 'Hind Siliguri',sans-serif;
-cursor:pointer;
-margin:12px 5px 0 0;
-}
-button:hover{opacity:.85}
-.secondary{background:#30384c;color:white}
-.danger{background:#a83c49;color:white}
-.item{
-background:#090d19;
-border:1px solid #33394d;
-border-radius:14px;
-padding:16px;
-margin:12px 0;
-overflow-wrap:anywhere;
-}
+label{display:block;margin:13px 0 5px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #42485b;border-radius:10px;background:#0b1020;color:white;font:16px 'Hind Siliguri',sans-serif}
+textarea{min-height:120px}
+button{border:0;border-radius:10px;background:#d6b36a;color:#111;padding:11px 18px;font:600 16px 'Hind Siliguri',sans-serif;margin:10px 5px 0 0;cursor:pointer}
+.secondary{background:#343b50;color:white}
+.danger{background:#a83e49;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:#0b1020;border:1px solid #353b4d;padding:15px;border-radius:13px;margin:12px 0;overflow-wrap:anywhere}
 .item strong{color:#d6b36a;font-size:18px}
 .item a{color:#87caff}
-.note{color:#aaa;font-size:14px}
-#status{color:#d6b36a;overflow-wrap:anywhere}
-.badge{color:#d6b36a}
-@media(max-width:600px){
-body{padding:10px}
-section{padding:16px}
-.grid{grid-template-columns:1fr}
-h1{font-size:25px}
-}
+#status,#loginStatus{color:#e5c77e;overflow-wrap:anywhere}
+.small{font-size:13px;color:#aaa}
+@media(max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:25px}section{padding:15px}}
 </style>
 </head>
-
 <body>
 <div class="wrap">
 
@@ -100,19 +42,16 @@ h1{font-size:25px}
 <h2>🔐 Admin Login</h2>
 <label>ইমেইল</label>
 <input id="email" type="email" placeholder="Admin Email">
-
 <label>পাসওয়ার্ড</label>
-<input id="password" type="password" placeholder="Admin Password">
-
+<input id="password" type="password" placeholder="Password">
 <button id="loginBtn">লগইন</button>
-<p id="loginStatus" class="note"></p>
+<p id="loginStatus"></p>
 </section>
 
 <div id="app" style="display:none">
 
 <section>
 <h2 id="formTitle">✨ নতুন শুভেচ্ছা তৈরি</h2>
-
 <input id="editId" type="hidden">
 
 <label>শুভেচ্ছার ধরন</label>
@@ -136,11 +75,8 @@ h1{font-size:25px}
 <label>প্রাপকের নাম</label>
 <input id="recipientName" placeholder="যার জন্য শুভেচ্ছা">
 
-<label>প্রাপকের ছবি</label>
-<input id="photoFile" type="file" accept="image/*">
-
-<label>অথবা ছবির URL</label>
-<input id="photoUrl" placeholder="https://...">
+<label>প্রাপকের ছবির URL</label>
+<input id="photoUrl" placeholder="ছবির লিংক">
 
 <label>বিশেষ বার্তা</label>
 <textarea id="message" placeholder="তোমার জন্য একটি বিশেষ বার্তা..."></textarea>
@@ -151,11 +87,8 @@ h1{font-size:25px}
 <label>স্বাক্ষর</label>
 <input id="signature" placeholder="ভালোবাসা ও শুভকামনায়">
 
-<label>গান / MP3</label>
-<input id="musicFile" type="file" accept="audio/*">
-
-<label>অথবা Music URL</label>
-<input id="musicUrl" placeholder="https://...">
+<label>গান / MP3 URL</label>
+<input id="musicUrl" placeholder="গানের লিংক">
 
 <div class="grid">
 <div>
@@ -185,8 +118,8 @@ h1{font-size:25px}
 <button id="saveBtn">💾 সেভ / পাবলিশ</button>
 <button id="newBtn" class="secondary">নতুন ফর্ম</button>
 <button id="logoutBtn" class="secondary">লগআউট</button>
-
 <p id="status"></p>
+<p class="small">ছবি ও মিউজিকের জন্য সরাসরি URL ব্যবহার করা হচ্ছে।</p>
 </section>
 
 <section>
@@ -220,15 +153,8 @@ deleteDoc,
 serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-import {
-getStorage,
-ref,
-uploadBytes,
-getDownloadURL
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-
 const firebaseConfig = {
-apiKey: "AIzaSyAKBHz-ARA1Jk5_bajoXVbZ8AxOkV62cY",
+apiKey: "AIzaSyAKBHz-ARA1Kj5_bajoXVbZ8AxOkV62cY",
 authDomain: "rakesh-greeting-maker.firebaseapp.com",
 projectId: "rakesh-greeting-maker",
 storageBucket: "rakesh-greeting-maker.firebasestorage.app",
@@ -240,12 +166,11 @@ measurementId: "G-4CYGTV2WCZ"
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const storage = getStorage(app);
+
+const $ = id => document.getElementById(id);
 
 let user = null;
 let all = [];
-
-const $ = id => document.getElementById(id);
 
 const fields = [
 "theme","eventLabel","title","recipientName",
@@ -255,8 +180,8 @@ const fields = [
 ];
 
 $("loginBtn").onclick = async () => {
-try {
 $("loginStatus").textContent = "লগইন হচ্ছে...";
+try {
 await signInWithEmailAndPassword(
 auth,
 $("email").value.trim(),
@@ -276,77 +201,78 @@ if(u) await load();
 });
 
 async function load(){
-try{
+try {
 const s = await getDocs(collection(db,"greetings"));
 all = s.docs.map(x => ({id:x.id,...x.data()}));
 render();
-}catch(e){
+$("status").textContent = "";
+} catch(e) {
 $("status").textContent = "ডেটা লোড সমস্যা: " + e.message;
 }
 }
 
 function render(){
-let q = $("search").value.toLowerCase();
+const q = $("search").value.toLowerCase();
 $("list").innerHTML = "";
 
 all.filter(x =>
-((x.title||"")+" "+(x.recipientName||""))
+((x.title || "") + " " + (x.recipientName || ""))
 .toLowerCase().includes(q)
 ).forEach(x => {
 
-let d = document.createElement("div");
+const d = document.createElement("div");
 d.className = "item";
 
-let h = document.createElement("strong");
-h.textContent = (x.title||"শুভেচ্ছা")+" — "+(x.recipientName||"");
+const h = document.createElement("strong");
+h.textContent = (x.title || "শুভেচ্ছা") + " — " + (x.recipientName || "");
 
-let p = document.createElement("p");
-p.textContent = "Status: "+x.status+" | ID: "+x.id;
+const p = document.createElement("p");
+p.textContent = "Status: " + x.status + " | ID: " + x.id;
 
-let a = document.createElement("a");
-a.href = "index.html?id="+encodeURIComponent(x.id);
+const a = document.createElement("a");
+a.href = "index.html?id=" + encodeURIComponent(x.id);
 a.target = "_blank";
-a.textContent = "পাবলিক শুভেচ্ছা পেজ দেখুন";
+a.textContent = "পাবলিক পেজ দেখুন";
 
-let e = document.createElement("button");
-e.textContent = "Edit";
-e.onclick = () => edit(x);
+const editBtn = document.createElement("button");
+editBtn.textContent = "Edit";
+editBtn.onclick = () => edit(x);
 
-let c = document.createElement("button");
-c.textContent = "Copy Link";
-c.onclick = async () => {
-let link = location.href.replace("admin.html","index.html")+"?id="+x.id;
-try{
+const copyBtn = document.createElement("button");
+copyBtn.textContent = "Copy Link";
+copyBtn.onclick = async () => {
+const link = new URL("index.html?id=" + encodeURIComponent(x.id), location.href).href;
+try {
 await navigator.clipboard.writeText(link);
-$("status").textContent = "লিংক কপি হয়েছে: "+link;
-}catch{
-$("status").textContent = "এই লিংকটি কপি করুন: "+link;
+$("status").textContent = "লিংক কপি হয়েছে: " + link;
+} catch(e) {
+$("status").textContent = "লিংক: " + link;
 }
 };
 
-let del = document.createElement("button");
-del.className = "danger";
-del.textContent = "Delete";
-del.onclick = async () => {
-if(confirm("এই শুভেচ্ছাটি মুছে ফেলবেন?")){
-try{
+const deleteBtn = document.createElement("button");
+deleteBtn.className = "danger";
+deleteBtn.textContent = "Delete";
+deleteBtn.onclick = async () => {
+if(confirm("এই শুভেচ্ছাটি মুছে ফেলবেন?")) {
+try {
 await deleteDoc(doc(db,"greetings",x.id));
 await load();
-}catch(e){
+} catch(e) {
 $("status").textContent = e.message;
 }
 }
 };
 
-d.append(h,p,a,e,c,del);
+d.append(h,p,a,document.createElement("br"),editBtn,copyBtn,deleteBtn);
 $("list").append(d);
 });
 }
 
 function edit(x){
 $("editId").value = x.id;
-fields.forEach(k=>{
-if(x[k]!==undefined && $(k)) $(k).value=x[k];
+fields.forEach(k => {
+if(x[k] !== undefined) $(k).value = x[k];
 });
 $("formTitle").textContent = "শুভেচ্ছা সম্পাদনা";
 window.scrollTo({top:0,behavior:"smooth"});
@@ -355,67 +281,49 @@ window.scrollTo({top:0,behavior:"smooth"});
 $("search").oninput = render;
 
 $("newBtn").onclick = () => {
-fields.forEach(k=>{if($(k))$(k).value=""});
-$("bgColor").value="#101426";
-$("textColor").value="#ffffff";
-$("accentColor").value="#d6b36a";
-$("statusSelect").value="published";
-$("editId").value="";
-$("photoFile").value="";
-$("musicFile").value="";
-$("formTitle").textContent="নতুন শুভেচ্ছা তৈরি";
+fields.forEach(k => $(k).value = "");
+$("bgColor").value = "#101426";
+$("textColor").value = "#ffffff";
+$("accentColor").value = "#d6b36a";
+$("statusSelect").value = "published";
+$("editId").value = "";
+$("formTitle").textContent = "নতুন শুভেচ্ছা তৈরি";
+$("status").textContent = "";
 };
-
-async function upload(file,folder){
-if(!file) return "";
-let r = ref(storage,folder+"/"+Date.now()+"_"+file.name);
-await uploadBytes(r,file);
-return await getDownloadURL(r);
-}
 
 $("saveBtn").onclick = async () => {
 if(!user) return;
 
-let b = $("saveBtn");
+const b = $("saveBtn");
 b.disabled = true;
 $("status").textContent = "সেভ হচ্ছে...";
 
-try{
-let d = {};
+try {
+const d = {};
 
-fields.forEach(k=>{
-d[k==="statusSelect"?"status":k] = $(k).value;
+fields.forEach(k => {
+d[k === "statusSelect" ? "status" : k] = $(k).value;
 });
-
-d.photoUrl = $("photoUrl").value || "";
-if($("photoFile").files[0]){
-d.photoUrl = await upload($("photoFile").files[0],"greeting-images");
-}
-
-d.musicUrl = $("musicUrl").value || "";
-if($("musicFile").files[0]){
-d.musicUrl = await upload($("musicFile").files[0],"greeting-audio");
-}
 
 d.updatedAt = serverTimestamp();
 d.createdBy = user.uid;
 
-let id = $("editId").value || crypto.randomUUID();
+const id = $("editId").value || crypto.randomUUID();
 
-if(!$("editId").value){
+if(!$("editId").value) {
 d.createdAt = serverTimestamp();
 }
 
 await setDoc(doc(db,"greetings",id),d,{merge:true});
 
 $("editId").value = id;
-$("status").textContent = "সেভ হয়েছে! শুভেচ্ছার ID: "+id;
+$("status").textContent = "সফলভাবে সেভ হয়েছে! ID: " + id;
 
 await load();
 
-}catch(e){
-$("status").textContent = "সমস্যা: "+e.message;
-}finally{
+} catch(e) {
+$("status").textContent = "সমস্যা: " + e.message;
+} finally {
 b.disabled = false;
 }
 };
