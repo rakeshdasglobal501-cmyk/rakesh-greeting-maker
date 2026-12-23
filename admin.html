@@ -4,11 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Greeting Maker Admin</title>
+<title>Greeting Maker | Admin Studio</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090b14;color:white;font-family:'Hind Siliguri',sans-serif;padding:16px}
+body{margin:0;padding:16px;background:#090b14;color:white;font-family:'Hind Siliguri',sans-serif}
 .wrap{max-width:950px;margin:auto}
 header{text-align:center;padding:25px 5px}
 h1{color:#d6b36a;font-size:30px;margin:0}
@@ -19,6 +20,7 @@ label{display:block;margin:13px 0 5px}
 input,textarea,select{width:100%;padding:12px;border:1px solid #42485b;border-radius:10px;background:#0b1020;color:white;font:16px 'Hind Siliguri',sans-serif}
 textarea{min-height:120px}
 button{border:0;border-radius:10px;background:#d6b36a;color:#111;padding:11px 18px;font:600 16px 'Hind Siliguri',sans-serif;margin:10px 5px 0 0;cursor:pointer}
+button:disabled{opacity:.5}
 .secondary{background:#343b50;color:white}
 .danger{background:#a83e49;color:white}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -27,9 +29,14 @@ button{border:0;border-radius:10px;background:#d6b36a;color:#111;padding:11px 18
 .item a{color:#87caff}
 #status,#loginStatus{color:#e5c77e;overflow-wrap:anywhere}
 .small{font-size:13px;color:#aaa}
-@media(max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:25px}section{padding:15px}}
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+h1{font-size:25px}
+section{padding:15px}
+}
 </style>
 </head>
+
 <body>
 <div class="wrap">
 
@@ -40,10 +47,13 @@ button{border:0;border-radius:10px;background:#d6b36a;color:#111;padding:11px 18
 
 <section id="login">
 <h2>🔐 Admin Login</h2>
+
 <label>ইমেইল</label>
 <input id="email" type="email" placeholder="Admin Email">
+
 <label>পাসওয়ার্ড</label>
 <input id="password" type="password" placeholder="Password">
+
 <button id="loginBtn">লগইন</button>
 <p id="loginStatus"></p>
 </section>
@@ -52,6 +62,7 @@ button{border:0;border-radius:10px;background:#d6b36a;color:#111;padding:11px 18
 
 <section>
 <h2 id="formTitle">✨ নতুন শুভেচ্ছা তৈরি</h2>
+
 <input id="editId" type="hidden">
 
 <label>শুভেচ্ছার ধরন</label>
@@ -85,7 +96,7 @@ button{border:0;border-radius:10px;background:#d6b36a;color:#111;padding:11px 18
 <input id="senderName" placeholder="শুভেচ্ছা প্রেরক">
 
 <label>স্বাক্ষর</label>
-<input id="signature" placeholder="ভালোবাসা ও শুভকামনায়">
+<input id="signature" placeholder="ভালোবাসা ও শুভকামনায়">
 
 <label>গান / MP3 URL</label>
 <input id="musicUrl" placeholder="গানের লিংক">
@@ -112,19 +123,20 @@ button{border:0;border-radius:10px;background:#d6b36a;color:#111;padding:11px 18
 </div>
 </div>
 
-<label>মেয়াদ শেষের তারিখ (ঐচ্ছিক)</label>
+<label>মেয়াদ শেষের তারিখ (ঐচ্ছিক)</label>
 <input id="expiresAt" type="date">
 
 <button id="saveBtn">💾 সেভ / পাবলিশ</button>
 <button id="newBtn" class="secondary">নতুন ফর্ম</button>
 <button id="logoutBtn" class="secondary">লগআউট</button>
+
 <p id="status"></p>
 <p class="small">ছবি ও মিউজিকের জন্য সরাসরি URL ব্যবহার করা হচ্ছে।</p>
 </section>
 
 <section>
 <h2>📚 আমার শুভেচ্ছাগুলো</h2>
-<input id="search" placeholder="নাম বা শিরোনাম দিয়ে খুঁজুন">
+<input id="search" placeholder="নাম বা শিরোনাম দিয়ে খুঁজুন">
 <div id="list"></div>
 </section>
 
@@ -153,6 +165,8 @@ deleteDoc,
 serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+/* FIREBASE CONFIG */
+
 const firebaseConfig = {
 apiKey: "AIzaSyAKBHz-ARA1Kj5_bajoXVbZ8AxOkV62cY",
 authDomain: "rakesh-greeting-maker.firebaseapp.com",
@@ -162,6 +176,8 @@ messagingSenderId: "413451969011",
 appId: "1:413451969011:web:a5fae3d648b2798a1f3286",
 measurementId: "G-4CYGTV2WCZ"
 };
+
+/* INITIALIZE */
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -179,8 +195,12 @@ const fields = [
 "statusSelect","expiresAt"
 ];
 
+/* LOGIN */
+
 $("loginBtn").onclick = async () => {
 $("loginStatus").textContent = "লগইন হচ্ছে...";
+$("loginBtn").disabled = true;
+
 try {
 await signInWithEmailAndPassword(
 auth,
@@ -190,15 +210,22 @@ $("password").value
 $("loginStatus").textContent = "";
 } catch(e) {
 $("loginStatus").textContent = "লগইন সমস্যা: " + e.message;
+} finally {
+$("loginBtn").disabled = false;
 }
 };
+
+/* AUTH CHECK */
 
 onAuthStateChanged(auth, async u => {
 user = u;
 $("login").style.display = u ? "none" : "block";
 $("app").style.display = u ? "block" : "none";
+
 if(u) await load();
 });
+
+/* LOAD GREETINGS */
 
 async function load(){
 try {
@@ -210,6 +237,8 @@ $("status").textContent = "";
 $("status").textContent = "ডেটা লোড সমস্যা: " + e.message;
 }
 }
+
+/* DISPLAY GREETINGS */
 
 function render(){
 const q = $("search").value.toLowerCase();
@@ -240,11 +269,16 @@ editBtn.onclick = () => edit(x);
 
 const copyBtn = document.createElement("button");
 copyBtn.textContent = "Copy Link";
+
 copyBtn.onclick = async () => {
-const link = new URL("index.html?id=" + encodeURIComponent(x.id), location.href).href;
+const link = new URL(
+"index.html?id=" + encodeURIComponent(x.id),
+location.href
+).href;
+
 try {
 await navigator.clipboard.writeText(link);
-$("status").textContent = "লিংক কপি হয়েছে: " + link;
+$("status").textContent = "লিংক কপি হয়েছে!";
 } catch(e) {
 $("status").textContent = "লিংক: " + link;
 }
@@ -253,6 +287,7 @@ $("status").textContent = "লিংক: " + link;
 const deleteBtn = document.createElement("button");
 deleteBtn.className = "danger";
 deleteBtn.textContent = "Delete";
+
 deleteBtn.onclick = async () => {
 if(confirm("এই শুভেচ্ছাটি মুছে ফেলবেন?")) {
 try {
@@ -269,27 +304,37 @@ $("list").append(d);
 });
 }
 
+/* EDIT */
+
 function edit(x){
 $("editId").value = x.id;
+
 fields.forEach(k => {
 if(x[k] !== undefined) $(k).value = x[k];
 });
+
 $("formTitle").textContent = "শুভেচ্ছা সম্পাদনা";
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
 $("search").oninput = render;
 
+/* NEW FORM */
+
 $("newBtn").onclick = () => {
 fields.forEach(k => $(k).value = "");
+
 $("bgColor").value = "#101426";
 $("textColor").value = "#ffffff";
 $("accentColor").value = "#d6b36a";
 $("statusSelect").value = "published";
 $("editId").value = "";
+
 $("formTitle").textContent = "নতুন শুভেচ্ছা তৈরি";
 $("status").textContent = "";
 };
+
+/* SAVE GREETING */
 
 $("saveBtn").onclick = async () => {
 if(!user) return;
@@ -317,7 +362,7 @@ d.createdAt = serverTimestamp();
 await setDoc(doc(db,"greetings",id),d,{merge:true});
 
 $("editId").value = id;
-$("status").textContent = "সফলভাবে সেভ হয়েছে! ID: " + id;
+$("status").textContent = "সফলভাবে সেভ হয়েছে! ID: " + id;
 
 await load();
 
@@ -327,6 +372,8 @@ $("status").textContent = "সমস্যা: " + e.message;
 b.disabled = false;
 }
 };
+
+/* LOGOUT */
 
 $("logoutBtn").onclick = () => signOut(auth);
 
