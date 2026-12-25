@@ -1,382 +1,48 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Greeting Maker | Admin Studio</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greeting Maker | Premium Admin Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding:16px;background:#090b14;color:white;font-family:'Hind Siliguri',sans-serif}
-.wrap{max-width:950px;margin:auto}
-header{text-align:center;padding:25px 5px}
-h1{color:#d6b36a;font-size:30px;margin:0}
-header p{color:#aaa}
-section{background:#151a2b;border:1px solid #d6b36a40;border-radius:18px;padding:20px;margin:18px 0}
-h2{color:#d6b36a;margin-top:0}
-label{display:block;margin:13px 0 5px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #42485b;border-radius:10px;background:#0b1020;color:white;font:16px 'Hind Siliguri',sans-serif}
-textarea{min-height:120px}
-button{border:0;border-radius:10px;background:#d6b36a;color:#111;padding:11px 18px;font:600 16px 'Hind Siliguri',sans-serif;margin:10px 5px 0 0;cursor:pointer}
-button:disabled{opacity:.5}
-.secondary{background:#343b50;color:white}
-.danger{background:#a83e49;color:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{background:#0b1020;border:1px solid #353b4d;padding:15px;border-radius:13px;margin:12px 0;overflow-wrap:anywhere}
-.item strong{color:#d6b36a;font-size:18px}
-.item a{color:#87caff}
-#status,#loginStatus{color:#e5c77e;overflow-wrap:anywhere}
-.small{font-size:13px;color:#aaa}
-@media(max-width:600px){
-.grid{grid-template-columns:1fr}
-h1{font-size:25px}
-section{padding:15px}
-}
+:root{--gold:#d6b36a;--bg:#080b14;--panel:#121827;--line:#ffffff18;--muted:#aab2c3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#20243b 0,#080b14 45%);color:#f7f4ed;font-family:'Hind Siliguri',sans-serif;padding:18px}
+.wrap{max-width:1000px;margin:auto}header{text-align:center;padding:22px 0 30px}header .eyebrow{letter-spacing:3px;color:var(--gold);font-size:13px}h1{font:700 clamp(28px,6vw,42px) 'Playfair Display',serif;margin:8px 0;color:var(--gold)}header p{color:var(--muted);margin:0}
+section{background:linear-gradient(145deg,#171e30ee,#0f1421ee);border:1px solid #d6b36a30;border-radius:20px;padding:clamp(16px,4vw,28px);margin:16px 0;box-shadow:0 18px 55px #0005}
+h2{margin:0 0 18px;color:var(--gold);font-size:22px}label{display:block;margin:13px 0 6px;color:#dce0e9}
+input,textarea,select{width:100%;padding:13px 14px;background:#090e19;border:1px solid #394257;border-radius:11px;color:#fff;font:16px 'Hind Siliguri',sans-serif;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d6b36a20}textarea{min-height:110px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+button{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(135deg,#f0d58d,#b98b3f);color:#17120a;font:700 16px 'Hind Siliguri',sans-serif;cursor:pointer;margin:10px 8px 0 0}
+button.secondary{background:#273148;color:#fff}button.danger{background:#8d3545;color:#fff}button:disabled{opacity:.5}
+#status,#loginStatus{color:var(--gold);overflow-wrap:anywhere}.small{font-size:13px;color:var(--muted)}.item{background:#090e19;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}.item strong{color:var(--gold);font-size:19px}.item a{color:#a9d7ff}.badge{font-size:12px;border:1px solid #d6b36a55;color:var(--gold);padding:3px 8px;border-radius:20px}
+@media(max-width:620px){.grid,.colors{grid-template-columns:1fr}body{padding:10px}section{border-radius:16px}}
 </style>
 </head>
-
-<body>
-<div class="wrap">
-
-<header>
-<h1>🎁 Greeting Maker</h1>
-<p>Premium Greeting Admin Studio</p>
-</header>
-
-<section id="login">
-<h2>🔐 Admin Login</h2>
-
-<label>ইমেইল</label>
-<input id="email" type="email" placeholder="Admin Email">
-
-<label>পাসওয়ার্ড</label>
-<input id="password" type="password" placeholder="Password">
-
-<button id="loginBtn">লগইন</button>
-<p id="loginStatus"></p>
-</section>
-
+<body><div class="wrap">
+<header><div class="eyebrow">CREATE A MOMENT • MAKE IT MEMORABLE</div><h1>🎁 Greeting Maker</h1><p>Premium Greeting Admin Studio</p></header>
+<section id="login"><h2>🔐 Admin Login</h2><label>ইমেইল</label><input id="email" type="email" autocomplete="username" placeholder="Admin Email"><label>পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button id="loginBtn">লগইন</button><p id="loginStatus"></p></section>
 <div id="app" style="display:none">
-
-<section>
-<h2 id="formTitle">✨ নতুন শুভেচ্ছা তৈরি</h2>
-
-<input id="editId" type="hidden">
-
-<label>শুভেচ্ছার ধরন</label>
-<select id="theme">
-<option value="birthday">জন্মদিন</option>
-<option value="anniversary">বিবাহ বার্ষিকী</option>
-<option value="success">সাফল্য ও অভিনন্দন</option>
-<option value="festival">উৎসব</option>
-<option value="calm">আবেগ ও ভালোবাসা</option>
-<option value="luxury">Luxury Black & Gold</option>
-<option value="universe">Dream & Universe</option>
-<option value="custom">Custom</option>
-</select>
-
-<label>অনুষ্ঠানের পরিচিতি</label>
-<input id="eventLabel" placeholder="একটি বিশেষ দিনের শুভেচ্ছা">
-
-<label>শিরোনাম</label>
-<input id="title" placeholder="শুভ জন্মদিন">
-
-<label>প্রাপকের নাম</label>
-<input id="recipientName" placeholder="যার জন্য শুভেচ্ছা">
-
-<label>প্রাপকের ছবির URL</label>
-<input id="photoUrl" placeholder="ছবির লিংক">
-
-<label>বিশেষ বার্তা</label>
-<textarea id="message" placeholder="তোমার জন্য একটি বিশেষ বার্তা..."></textarea>
-
-<label>প্রেরকের নাম</label>
-<input id="senderName" placeholder="শুভেচ্ছা প্রেরক">
-
-<label>স্বাক্ষর</label>
-<input id="signature" placeholder="ভালোবাসা ও শুভকামনায়">
-
-<label>গান / MP3 URL</label>
-<input id="musicUrl" placeholder="গানের লিংক">
-
-<div class="grid">
-<div>
-<label>Background Color</label>
-<input id="bgColor" type="color" value="#101426">
-</div>
-<div>
-<label>Text Color</label>
-<input id="textColor" type="color" value="#ffffff">
-</div>
-<div>
-<label>Accent Color</label>
-<input id="accentColor" type="color" value="#d6b36a">
-</div>
-<div>
-<label>Publish Status</label>
-<select id="statusSelect">
-<option value="published">Published</option>
-<option value="draft">Draft</option>
-</select>
-</div>
-</div>
-
-<label>মেয়াদ শেষের তারিখ (ঐচ্ছিক)</label>
-<input id="expiresAt" type="date">
-
-<button id="saveBtn">💾 সেভ / পাবলিশ</button>
-<button id="newBtn" class="secondary">নতুন ফর্ম</button>
-<button id="logoutBtn" class="secondary">লগআউট</button>
-
-<p id="status"></p>
-<p class="small">ছবি ও মিউজিকের জন্য সরাসরি URL ব্যবহার করা হচ্ছে।</p>
-</section>
-
-<section>
-<h2>📚 আমার শুভেচ্ছাগুলো</h2>
-<input id="search" placeholder="নাম বা শিরোনাম দিয়ে খুঁজুন">
-<div id="list"></div>
-</section>
-
-</div>
-</div>
-
+<section><h2 id="formTitle">✨ নতুন শুভেচ্ছা তৈরি</h2><input id="editId" type="hidden">
+<label>শুভেচ্ছার ধরন</label><select id="theme"><option value="birthday">জন্মদিন</option><option value="anniversary">বিবাহ বার্ষিকী</option><option value="success">সাফল্য ও অভিনন্দন</option><option value="festival">উৎসব</option><option value="love">আবেগ ও ভালোবাসা</option><option value="luxury">Luxury Black & Gold</option><option value="universe">Dream & Universe</option><option value="custom">Custom</option></select>
+<label>অনুষ্ঠানের পরিচিতি</label><input id="eventLabel" placeholder="একটি বিশেষ দিনের শুভেচ্ছা"><label>শিরোনাম</label><input id="title" placeholder="শুভ জন্মদিন"><label>প্রাপকের নাম</label><input id="recipientName" placeholder="যার জন্য শুভেচ্ছা"><label>প্রাপকের ছবির URL</label><input id="photoUrl" type="url" placeholder="https://...">
+<label>বিশেষ বার্তা</label><textarea id="message" placeholder="তোমার জন্য একটি বিশেষ বার্তা..."></textarea><label>প্রেরকের নাম</label><input id="senderName" placeholder="শুভেচ্ছা প্রেরক"><label>স্বাক্ষর</label><input id="signature" placeholder="ভালোবাসা ও শুভকামনায়">
+<label>গান / MP3 URL</label><input id="musicUrl" type="url" placeholder="https://...mp3"><label>স্মৃতির ছবি (প্রতি লাইনে একটি ছবি URL)</label><textarea id="memoryUrls" placeholder="https://image1.jpg&#10;https://image2.jpg"></textarea><label>ব্যক্তিগত চিঠি (ঐচ্ছিক)</label><textarea id="letter" placeholder="একটি হৃদয়ছোঁয়া চিঠি লিখুন..."></textarea>
+<div class="colors"><div><label>Background</label><input id="bgColor" type="color" value="#101426"></div><div><label>Text Color</label><input id="textColor" type="color" value="#ffffff"></div><div><label>Accent Color</label><input id="accentColor" type="color" value="#d6b36a"></div></div>
+<div class="grid"><div><label>Publish Status</label><select id="statusSelect"><option value="published">Published</option><option value="draft">Draft</option></select></div><div><label>মেয়াদ শেষের তারিখ (ঐচ্ছিক)</label><input id="expiresAt" type="date"></div></div>
+<button id="saveBtn">💾 সেভ / পাবলিশ</button><button id="newBtn" class="secondary">নতুন ফর্ম</button><button id="logoutBtn" class="secondary">লগআউট</button><p id="status"></p><p class="small">ছবি ও মিউজিকের জন্য সরাসরি URL ব্যবহার হচ্ছে। URL অবশ্যই পাবলিকলি অ্যাক্সেসযোগ্য হতে হবে।</p></section>
+<section><h2>📚 আমার শুভেচ্ছাগুলো</h2><input id="search" placeholder="নাম বা শিরোনাম দিয়ে খুঁজুন"><div id="list"></div></section></div></div>
 <script type="module">
-
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
-getAuth,
-signInWithEmailAndPassword,
-onAuthStateChanged,
-signOut
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
-getFirestore,
-collection,
-doc,
-getDocs,
-setDoc,
-deleteDoc,
-serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-/* FIREBASE CONFIG */
-
-const firebaseConfig = {
-apiKey: "AIzaSyAKBHz-ARAJ1Kj5_bajoXVbZ8AxOkV62cY",
-authDomain: "rakesh-greeting-maker.firebaseapp.com",
-projectId: "rakesh-greeting-maker",
-storageBucket: "rakesh-greeting-maker.firebasestorage.app",
-messagingSenderId: "413451969011",
-appId: "1:413451969011:web:a5fae3d648b2798a1f3286",
-measurementId: "G-4CYGTV2WCZ"
-};
-
-/* INITIALIZE */
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const $ = id => document.getElementById(id);
-
-let user = null;
-let all = [];
-
-const fields = [
-"theme","eventLabel","title","recipientName",
-"photoUrl","message","senderName","signature",
-"musicUrl","bgColor","textColor","accentColor",
-"statusSelect","expiresAt"
-];
-
-/* LOGIN */
-
-$("loginBtn").onclick = async () => {
-$("loginStatus").textContent = "লগইন হচ্ছে...";
-$("loginBtn").disabled = true;
-
-try {
-await signInWithEmailAndPassword(
-auth,
-$("email").value.trim(),
-$("password").value
-);
-$("loginStatus").textContent = "";
-} catch(e) {
-$("loginStatus").textContent = "লগইন সমস্যা: " + e.message;
-} finally {
-$("loginBtn").disabled = false;
-}
-};
-
-/* AUTH CHECK */
-
-onAuthStateChanged(auth, async u => {
-user = u;
-$("login").style.display = u ? "none" : "block";
-$("app").style.display = u ? "block" : "none";
-
-if(u) await load();
-});
-
-/* LOAD GREETINGS */
-
-async function load(){
-try {
-const s = await getDocs(collection(db,"greetings"));
-all = s.docs.map(x => ({id:x.id,...x.data()}));
-render();
-$("status").textContent = "";
-} catch(e) {
-$("status").textContent = "ডেটা লোড সমস্যা: " + e.message;
-}
-}
-
-/* DISPLAY GREETINGS */
-
-function render(){
-const q = $("search").value.toLowerCase();
-$("list").innerHTML = "";
-
-all.filter(x =>
-((x.title || "") + " " + (x.recipientName || ""))
-.toLowerCase().includes(q)
-).forEach(x => {
-
-const d = document.createElement("div");
-d.className = "item";
-
-const h = document.createElement("strong");
-h.textContent = (x.title || "শুভেচ্ছা") + " — " + (x.recipientName || "");
-
-const p = document.createElement("p");
-p.textContent = "Status: " + x.status + " | ID: " + x.id;
-
-const a = document.createElement("a");
-a.href = "index.html?id=" + encodeURIComponent(x.id);
-a.target = "_blank";
-a.textContent = "পাবলিক পেজ দেখুন";
-
-const editBtn = document.createElement("button");
-editBtn.textContent = "Edit";
-editBtn.onclick = () => edit(x);
-
-const copyBtn = document.createElement("button");
-copyBtn.textContent = "Copy Link";
-
-copyBtn.onclick = async () => {
-const link = new URL(
-"index.html?id=" + encodeURIComponent(x.id),
-location.href
-).href;
-
-try {
-await navigator.clipboard.writeText(link);
-$("status").textContent = "লিংক কপি হয়েছে!";
-} catch(e) {
-$("status").textContent = "লিংক: " + link;
-}
-};
-
-const deleteBtn = document.createElement("button");
-deleteBtn.className = "danger";
-deleteBtn.textContent = "Delete";
-
-deleteBtn.onclick = async () => {
-if(confirm("এই শুভেচ্ছাটি মুছে ফেলবেন?")) {
-try {
-await deleteDoc(doc(db,"greetings",x.id));
-await load();
-} catch(e) {
-$("status").textContent = e.message;
-}
-}
-};
-
-d.append(h,p,a,document.createElement("br"),editBtn,copyBtn,deleteBtn);
-$("list").append(d);
-});
-}
-
-/* EDIT */
-
-function edit(x){
-$("editId").value = x.id;
-
-fields.forEach(k => {
-if(x[k] !== undefined) $(k).value = x[k];
-});
-
-$("formTitle").textContent = "শুভেচ্ছা সম্পাদনা";
-window.scrollTo({top:0,behavior:"smooth"});
-}
-
-$("search").oninput = render;
-
-/* NEW FORM */
-
-$("newBtn").onclick = () => {
-fields.forEach(k => $(k).value = "");
-
-$("bgColor").value = "#101426";
-$("textColor").value = "#ffffff";
-$("accentColor").value = "#d6b36a";
-$("statusSelect").value = "published";
-$("editId").value = "";
-
-$("formTitle").textContent = "নতুন শুভেচ্ছা তৈরি";
-$("status").textContent = "";
-};
-
-/* SAVE GREETING */
-
-$("saveBtn").onclick = async () => {
-if(!user) return;
-
-const b = $("saveBtn");
-b.disabled = true;
-$("status").textContent = "সেভ হচ্ছে...";
-
-try {
-const d = {};
-
-fields.forEach(k => {
-d[k === "statusSelect" ? "status" : k] = $(k).value;
-});
-
-d.updatedAt = serverTimestamp();
-d.createdBy = user.uid;
-
-const id = $("editId").value || crypto.randomUUID();
-
-if(!$("editId").value) {
-d.createdAt = serverTimestamp();
-}
-
-await setDoc(doc(db,"greetings",id),d,{merge:true});
-
-$("editId").value = id;
-$("status").textContent = "সফলভাবে সেভ হয়েছে! ID: " + id;
-
-await load();
-
-} catch(e) {
-$("status").textContent = "সমস্যা: " + e.message;
-} finally {
-b.disabled = false;
-}
-};
-
-/* LOGOUT */
-
-$("logoutBtn").onclick = () => signOut(auth);
-
-</script>
-</body>
-</html>
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDocs,setDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyAKBHz-ARAJ1Kj5_bajoXVbZ8AxOkV62cY",authDomain:"rakesh-greeting-maker.firebaseapp.com",projectId:"rakesh-greeting-maker",storageBucket:"rakesh-greeting-maker.firebasestorage.app",messagingSenderId:"413451969011",appId:"1:413451969011:web:a5fae3d648b2798a1f3286",measurementId:"G-4CYGTV2WCZ"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);let user=null,all=[];
+const fields=["theme","eventLabel","title","recipientName","photoUrl","message","senderName","signature","musicUrl","memoryUrls","letter","bgColor","textColor","accentColor","statusSelect","expiresAt"];
+$("loginBtn").onclick=async()=>{$("loginStatus").textContent="লগইন হচ্ছে…";$("loginBtn").disabled=true;try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("loginStatus").textContent=""}catch(e){$("loginStatus").textContent="লগইন সমস্যা: "+e.message}finally{$("loginBtn").disabled=false}};
+onAuthStateChanged(auth,async u=>{user=u;$("login").style.display=u?"none":"block";$("app").style.display=u?"block":"none";if(u)await load()});
+async function load(){try{let s=await getDocs(collection(db,"greetings"));all=s.docs.map(x=>({id:x.id,...x.data()}));render();$("status").textContent=""}catch(e){$("status").textContent="ডেটা লোড সমস্যা: "+e.message}}
+function render(){let q=$("search").value.toLowerCase();$("list").innerHTML="";all.filter(x=>((x.title||"")+" "+(x.recipientName||"")).toLowerCase().includes(q)).forEach(x=>{let d=document.createElement("div");d.className="item";let h=document.createElement("strong");h.textContent=(x.title||"শুভেচ্ছা")+" — "+(x.recipientName||"");let p=document.createElement("p");p.innerHTML=`<span class="badge">${x.status||"draft"}</span> ID: ${x.id}`;let a=document.createElement("a");a.href="index.html?id="+encodeURIComponent(x.id);a.target="_blank";a.textContent="পাবলিক পেজ দেখুন";let edit=document.createElement("button");edit.textContent="Edit";edit.onclick=()=>{ $("editId").value=x.id;fields.forEach(k=>{let key=k==="statusSelect"?"status":k;if(x[key]!==undefined)$(k).value=(k==="memoryUrls"&&Array.isArray(x[key]))?x[key].join("\n"):x[key]});$("formTitle").textContent="শুভেচ্ছা সম্পাদনা";window.scrollTo({top:0,behavior:"smooth"})};let copy=document.createElement("button");copy.className="secondary";copy.textContent="Copy Link";copy.onclick=async()=>{let link=new URL("index.html?id="+encodeURIComponent(x.id),location.href).href;try{await navigator.clipboard.writeText(link);$("status").textContent="লিংক কপি হয়েছে!"}catch{$("status").textContent="লিংক: "+link}};let del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=async()=>{if(confirm("এই শুভেচ্ছাটি মুছে ফেলবেন?")){try{await deleteDoc(doc(db,"greetings",x.id));await load()}catch(e){$("status").textContent=e.message}}};d.append(h,p,a,document.createElement("br"),edit,copy,del);$("list").append(d)})}
+$("search").oninput=render;$("newBtn").onclick=()=>{fields.forEach(k=>$(k).value="");$("bgColor").value="#101426";$("textColor").value="#ffffff";$("accentColor").value="#d6b36a";$("statusSelect").value="published";$("editId").value="";$("formTitle").textContent="নতুন শুভেচ্ছা তৈরি";$("status").textContent=""};
+$("saveBtn").onclick=async()=>{if(!user)return;let b=$("saveBtn");b.disabled=true;$("status").textContent="সেভ হচ্ছে…";try{let d={};fields.forEach(k=>d[k==="statusSelect"?"status":k]=$(k).value);d.memoryUrls=d.memoryUrls.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);d.updatedAt=serverTimestamp();d.createdBy=user.uid;let id=$("editId").value||crypto.randomUUID();if(!$("editId").value)d.createdAt=serverTimestamp();await setDoc(doc(db,"greetings",id),d,{merge:true});$("editId").value=id;$("status").textContent="সফলভাবে সেভ হয়েছে! ID: "+id;await load()}catch(e){$("status").textContent="সমস্যা: "+e.message}finally{b.disabled=false}};
+$("logoutBtn").onclick=()=>signOut(auth);
+</script></body></html>
