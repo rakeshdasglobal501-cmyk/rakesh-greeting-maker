@@ -8,12 +8,12 @@
 :root{--bg:#090909;--panel:#141414;--gold:#d6b36a;--text:#fffaf0;--muted:#b9b0a0;--line:#3a3020}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#21180c,#090909 50%);color:var(--text);font-family:'Hind Siliguri',sans-serif}
 main{max-width:1100px;margin:auto;padding:22px}.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 24px}.brand h1{font-size:clamp(1.5rem,5vw,2.4rem);margin:0;color:var(--gold)}.brand small{color:var(--muted)}
-.card{background:#131313;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 18px 50px #0005}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{grid-column:1/-1}label{display:block;color:var(--gold);font-size:.95rem;margin-bottom:5px}input,select,textarea{width:100%;background:#090909;color:#fff;border:1px solid #403522;border-radius:10px;padding:12px;font:inherit}textarea{min-height:115px;resize:vertical}input[type=color]{height:46px;padding:4px}input[type=file]{padding:8px}button{border:1px solid var(--gold);background:linear-gradient(135deg,#f2d995,#b98c42);color:#17120a;border-radius:999px;padding:11px 19px;font:700 1rem 'Hind Siliguri';cursor:pointer}button.secondary{background:#19160f;color:var(--gold);border-color:#5b4828}button.danger{background:#351717;color:#ffbcbc;border-color:#7c3434}button:disabled{opacity:.5;cursor:wait}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.hint{color:var(--muted);font-size:.88rem}.status{padding:12px;border-radius:10px;background:#201b12;color:var(--gold);margin:12px 0;white-space:pre-wrap}.list-item{border:1px solid var(--line);padding:14px;border-radius:12px;margin:10px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.list-item strong{display:block}.list-item small{color:var(--muted)}.preview{background:#090909;border:1px dashed #6a5128;border-radius:12px;padding:20px;text-align:center;white-space:pre-wrap}.preview h3{color:var(--gold);font-size:1.6rem}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.card{background:#131313;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 18px 50px #0005}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{grid-column:1/-1}label{display:block;color:var(--gold);font-size:.95rem;margin-bottom:5px}input,select,textarea{width:100%;background:#090909;color:#fff;border:1px solid #403522;border-radius:10px;padding:12px;font:inherit}textarea{min-height:115px;resize:vertical}input[type=color]{height:46px;padding:4px}input[type=file]{padding:8px}button{border:1px solid var(--gold);background:linear-gradient(135deg,#f2d995,#b98c42);color:#17120a;border-radius:999px;padding:11px 19px;font:700 1rem 'Hind Siliguri';cursor:pointer}button.secondary{background:#19160f;color:var(--gold);border-color:#5b4828}button.danger{background:#351717;color:#ffbcbc;border-color:#7c3434}button:disabled{opacity:.5;cursor:wait}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.hint{color:var(--muted);font-size:.88rem}.status{padding:12px;border-radius:10px;background:#201b12;color:var(--gold);margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}.login-status{padding:12px;border-radius:10px;background:#201b12;color:#ffd98a;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere;min-height:20px}.list-item{border:1px solid var(--line);padding:14px;border-radius:12px;margin:10px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.list-item strong{display:block}.list-item small{color:var(--muted)}.preview{background:#090909;border:1px dashed #6a5128;border-radius:12px;padding:20px;text-align:center;white-space:pre-wrap}.preview h3{color:var(--gold);font-size:1.6rem}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:650px){main{padding:12px}.card{padding:16px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.list-item{align-items:flex-start}}
 </style>
 </head><body><main>
 <div class="brand"><div><small>CREATE A MOMENT • MAKE IT MEMORABLE</small><h1>🎁 Greeting Maker</h1><div>Premium Greeting Admin Studio</div></div><div class="top-actions"><button id="logout" class="secondary" hidden>লগআউট</button></div></div>
-<div id="loginCard" class="card"><h2>Admin Login</h2><div class="grid"><div><label>ইমেইল</label><input id="email" type="email" autocomplete="username"></div><div><label>পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password"></div></div><div class="actions"><button id="login">Login</button></div></div>
+<div id="loginCard" class="card"><h2>Admin Login</h2><div class="grid"><div><label>ইমেইল</label><input id="email" type="email" autocomplete="username" required></div><div><label>পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" required></div></div><div class="actions"><button id="login" type="button">Login</button></div><div id="loginStatus" class="login-status" role="status" aria-live="polite">ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করো।</div></div>
 <div id="studio" hidden>
 <div id="status" class="status">Admin Studio প্রস্তুত। নতুন শুভেচ্ছা তৈরি করো অথবা তালিকা থেকে Edit করো।</div>
 <div class="card"><h2>✨ নতুন শুভেচ্ছা তৈরি / সম্পাদনা</h2><form id="form">
@@ -49,9 +49,9 @@ main{max-width:1100px;margin:auto;padding:22px}.brand{display:flex;justify-conte
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,addDoc,doc,getDoc,getDocs,updateDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,addDoc,doc,getDocs,updateDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-const firebaseConfig=const firebaseConfig = {
+const firebaseConfig = {
   apiKey: "AIzaSyAKBHz-ARA1Jk5_bajoXVbZ8AxOkV62cY",
   authDomain: "rakesh-greeting-maker.firebaseapp.com",
   projectId: "rakesh-greeting-maker",
@@ -59,32 +59,79 @@ const firebaseConfig=const firebaseConfig = {
   messagingSenderId: "413451969011",
   appId: "1:413451969011:web:a5fae3d648b2798a1f3286",
   measurementId: "G-4CYGTV2WCZ"
-};;
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
-const $=id=>document.getElementById(id);let currentUser=null,all=[];
+};
+const $=id=>document.getElementById(id);
+let currentUser=null,all=[];
 const adminEmail="rakeshdas2028@gmail.com";
+function loginMsg(s){$("loginStatus").textContent=s}
 function msg(s){$("status").textContent=s}
-onAuthStateChanged(auth,u=>{currentUser=u;const ok=!!u&&u.email===adminEmail;$("loginCard").hidden=ok;$("studio").hidden=!ok;$("logout").hidden=!ok;if(u&&!ok){signOut(auth);msg("এই ইমেইলটি Admin হিসেবে অনুমোদিত নয়।")}if(ok)loadList()});
-$("login").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);msg("Login সফল")}catch(e){msg("Login সমস্যা: "+e.message)}};
-$("logout").onclick=()=>signOut(auth);
+window.addEventListener("error",e=>loginMsg("JavaScript Error: "+(e.message||"Unknown error")));
+window.addEventListener("unhandledrejection",e=>loginMsg("Firebase/Script Error: "+(e.reason?.message||String(e.reason))));
+let app,auth,db,storage;
+try {
+  app=initializeApp(firebaseConfig);
+} catch(e) {
+  loginMsg("Firebase শুরু করতে সমস্যা: "+e.message);
+  throw e;
+}
+auth=getAuth(app);db=getFirestore(app);storage=getStorage(app);
+onAuthStateChanged(auth,u=>{
+  currentUser=u;
+  const ok=!!u&&u.email===adminEmail;
+  $("loginCard").hidden=ok;$("studio").hidden=!ok;$("logout").hidden=!ok;
+  if(u&&!ok){loginMsg("এই ইমেইলটি Admin হিসেবে অনুমোদিত নয়।");signOut(auth).catch(e=>loginMsg("Logout সমস্যা: "+e.message));}
+  if(ok){loginMsg("Login সফল হয়েছে।");loadList();}
+},e=>loginMsg("Auth সংযোগ সমস্যা: "+e.message));
+$("login").onclick=async()=>{
+  const btn=$("login");btn.disabled=true;loginMsg("লগইন হচ্ছে…");
+  try {
+    const email=$("email").value.trim(),password=$("password").value;
+    if(!email||!password){loginMsg("ইমেইল ও পাসওয়ার্ড দুটোই লিখো।");return;}
+    await signInWithEmailAndPassword(auth,email,password);
+    loginMsg("Login সফল হয়েছে। Admin Studio খুলছে…");
+  } catch(e) {
+    loginMsg("Login সমস্যা: "+e.code+"\n"+e.message);
+  } finally {btn.disabled=false;}
+};
+$("logout").onclick=()=>signOut(auth).catch(e=>msg("Logout সমস্যা: "+e.message));
 const fields=["type","theme","eventLabel","title","recipientName","photoUrl","message","senderName","signature","musicUrl","memoryUrls","personalLetter","bgColor","textColor","accentColor","statusField","expiryDate","eventDate"];
-function dataFromForm(){let d={};fields.forEach(k=>d[k== "statusField"?"status":k]=$ (k).value);d.memoryUrls=d.memoryUrls||"";return d}
-function fill(d){fields.forEach(k=>$ (k).value=d[k=="statusField"?"status":k]??(k==="bgColor"?"#090909":k==="textColor"?"#fffaf0":k==="accentColor"?"#d6b36a":""))}
+function dataFromForm(){let d={};fields.forEach(k=>d[k==="statusField"?"status":k]=$(k).value);d.memoryUrls=d.memoryUrls||"";return d}
+function fill(d){fields.forEach(k=>$(k).value=d[k==="statusField"?"status":k]??(k==="bgColor"?"#090909":k==="textColor"?"#fffaf0":k==="accentColor"?"#d6b36a":""))}
 async function upload(file,path){if(!file)return "";const r=ref(storage,path+"/"+Date.now()+"_"+file.name.replace(/[^\w.-]/g,"_"));await uploadBytes(r,file);return await getDownloadURL(r)}
-$("form").onsubmit=async e=>{e.preventDefault();if(!currentUser)return;const btn=$("save");btn.disabled=true;try{
-let d=dataFromForm();const key=$("docId").value||crypto.randomUUID();
-if($("photoFile").files[0])d.photoUrl=await upload($("photoFile").files[0],"greetings/"+key+"/photos");
-if($("musicFile").files[0])d.musicUrl=await upload($("musicFile").files[0],"greetings/"+key+"/music");
-const mf=[...$("memoryFiles").files];if(mf.length){const urls=await Promise.all(mf.map(f=>upload(f,"greetings/"+key+"/memories")));d.memoryUrls=[d.memoryUrls,...urls].filter(Boolean).join("\n")}
-d.createdBy=currentUser.uid;d.updatedAt=serverTimestamp();if(!d.createdAt)d.createdAt=serverTimestamp();
-if($("docId").value)await updateDoc(doc(db,"greetings",key),d);else await addDoc(collection(db,"greetings"),d);
-msg("সেভ সফল হয়েছে!");resetForm();await loadList();
-}catch(e){msg("Save/Upload সমস্যা: "+e.message+"\nStorage-এ সমস্যা হলে ছবি বা গান পাবলিক URL দিয়ে চেষ্টা করো।")}finally{btn.disabled=false}};
+$("form").onsubmit=async e=>{
+  e.preventDefault();if(!currentUser){msg("আগে Admin Login করো।");return;}
+  const btn=$("save");btn.disabled=true;
+  try {
+    let d=dataFromForm();const key=$("docId").value||crypto.randomUUID();
+    if($("photoFile").files[0])d.photoUrl=await upload($("photoFile").files[0],"greetings/"+key+"/photos");
+    if($("musicFile").files[0])d.musicUrl=await upload($("musicFile").files[0],"greetings/"+key+"/music");
+    const mf=[...$("memoryFiles").files];
+    if(mf.length){const urls=await Promise.all(mf.map(f=>upload(f,"greetings/"+key+"/memories")));d.memoryUrls=[d.memoryUrls,...urls].filter(Boolean).join("\n")}
+    d.createdBy=currentUser.uid;d.updatedAt=serverTimestamp();
+    if($("docId").value)await updateDoc(doc(db,"greetings",key),d);
+    else {d.createdAt=serverTimestamp();await addDoc(collection(db,"greetings"),d);}
+    msg("সেভ সফল হয়েছে!");resetForm();await loadList();
+  } catch(e) {msg("Save/Upload সমস্যা: "+e.code+"\n"+e.message+"\nStorage-এ সমস্যা হলে ছবি বা গান পাবলিক URL দিয়ে চেষ্টা করো।")}
+  finally {btn.disabled=false;}
+};
 function resetForm(){$("form").reset();$("docId").value="";$("bgColor").value="#090909";$("textColor").value="#fffaf0";$("accentColor").value="#d6b36a"}
 $("new").onclick=resetForm;
 function preview(){const d=dataFromForm();$("pLabel").textContent=d.eventLabel||d.type;$("pTitle").textContent=d.title||"Greeting Title";$("pName").textContent=d.recipientName||"Recipient";$("pMessage").textContent=d.message||"Your message appears here.";$("pSign").textContent=[d.senderName,d.signature].filter(Boolean).join(" • ")}
-$("previewBtn").onclick=preview;fields.forEach(k=>$ (k).addEventListener("input",preview));
-async function loadList(){try{const s=await getDocs(collection(db,"greetings"));all=s.docs.map(x=>({id:x.id,...x.data()}));renderList()}catch(e){msg("Greeting list load সমস্যা: "+e.message)}}
-function renderList(){const q=$("search").value.toLowerCase();$("greetingList").innerHTML="";all.filter(d=>(d.title+" "+d.recipientName).toLowerCase().includes(q)).forEach(d=>{const el=document.createElement("div");el.className="list-item";const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=(d.title||"Greeting")+" — "+(d.recipientName||"");const small=document.createElement("small");small.textContent=(d.status||"draft").toUpperCase()+" • ID: "+d.id;info.append(strong,small);const actions=document.createElement("div");actions.className="actions";const edit=document.createElement("button");edit.className="secondary";edit.textContent="Edit";edit.onclick=()=>{$("docId").value=d.id;fill(d);window.scrollTo({top:0,behavior:"smooth"})};const copy=document.createElement("button");copy.className="secondary";copy.textContent="Copy Link";copy.onclick=async()=>{const url=location.origin+location.pathname.replace("admin.html","index.html")+"?id="+d.id;try{await navigator.clipboard.writeText(url);msg("Public link copied: "+url)}catch{prompt("Greeting link",url)}};const dup=document.createElement("button");dup.className="secondary";dup.textContent="Duplicate";dup.onclick=async()=>{const nd={...d};delete nd.id;nd.title=(d.title||"Greeting")+" (Copy)";nd.status="draft";nd.createdAt=serverTimestamp();nd.updatedAt=serverTimestamp();await addDoc(collection(db,"greetings"),nd);msg("Draft duplicate তৈরি হয়েছে");loadList()};const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=async()=>{if(confirm("এই Greeting মুছে ফেলবে?")){await deleteDoc(doc(db,"greetings",d.id));msg("Deleted");loadList()}};actions.append(edit,copy,dup,del);el.append(info,actions);$("greetingList").append(el)})}
+$("previewBtn").onclick=preview;fields.forEach(k=>$(k).addEventListener("input",preview));
+async function loadList(){try{const s=await getDocs(collection(db,"greetings"));all=s.docs.map(x=>({id:x.id,...x.data()}));renderList()}catch(e){msg("Greeting list load সমস্যা: "+e.code+"\n"+e.message)}}
+function renderList(){
+  const q=$("search").value.toLowerCase();$("greetingList").innerHTML="";
+  all.filter(d=>((d.title||"")+" "+(d.recipientName||"")).toLowerCase().includes(q)).forEach(d=>{
+    const el=document.createElement("div");el.className="list-item";
+    const info=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small");
+    strong.textContent=(d.title||"Greeting")+" — "+(d.recipientName||"");small.textContent=(d.status||"draft").toUpperCase()+" • ID: "+d.id;info.append(strong,small);
+    const actions=document.createElement("div");actions.className="actions";
+    const edit=document.createElement("button");edit.className="secondary";edit.textContent="Edit";edit.onclick=()=>{$("docId").value=d.id;fill(d);window.scrollTo({top:0,behavior:"smooth"})};
+    const copy=document.createElement("button");copy.className="secondary";copy.textContent="Copy Link";copy.onclick=async()=>{const url=location.origin+location.pathname.replace("admin.html","index.html")+"?id="+d.id;try{await navigator.clipboard.writeText(url);msg("Public link copied: "+url)}catch{prompt("Greeting link",url)}};
+    const dup=document.createElement("button");dup.className="secondary";dup.textContent="Duplicate";dup.onclick=async()=>{try{const nd={...d};delete nd.id;nd.title=(d.title||"Greeting")+" (Copy)";nd.status="draft";nd.createdAt=serverTimestamp();nd.updatedAt=serverTimestamp();await addDoc(collection(db,"greetings"),nd);msg("Draft duplicate তৈরি হয়েছে");await loadList()}catch(e){msg("Duplicate সমস্যা: "+e.message)}};
+    const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=async()=>{if(confirm("এই Greeting মুছে ফেলবে?")){try{await deleteDoc(doc(db,"greetings",d.id));msg("Deleted");await loadList()}catch(e){msg("Delete সমস্যা: "+e.message)}}};
+    actions.append(edit,copy,dup,del);el.append(info,actions);$("greetingList").append(el);
+  });
+}
 $("search").oninput=renderList;
 </script></body></html>
