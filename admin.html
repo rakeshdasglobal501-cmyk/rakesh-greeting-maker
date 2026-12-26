@@ -1,113 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Greeting Maker | Admin Studio</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#08090d;--panel:#12141c;--panel2:#191c26;--gold:#d6b36a;--gold2:#f2d89b;--text:#f4f1e9;--muted:#a5a7b2;--line:#2b2e39;--red:#ff7070;--green:#79d6a2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#20202b 0,#08090d 58%);color:var(--text);font-family:'Hind Siliguri','DM Sans',sans-serif;min-height:100vh}
-.wrap{max-width:1100px;margin:auto;padding:22px 15px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
-.brand{font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:700}.brand span{color:#fff}
-h1{font-size:clamp(25px,5vw,38px);margin:7px 0 0;line-height:1.2}.sub{color:var(--muted);margin:5px 0 0;font-size:15px}
-.card{background:linear-gradient(145deg,#171923,#101119);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 14px 40px #0005}
-h2{font-size:21px;margin:0 0 15px;color:var(--gold2)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{min-width:0}.wide{grid-column:1/-1}
-label{display:block;font-size:14px;color:#d9d7d0;margin-bottom:6px}input,select,textarea{width:100%;background:#090b11;color:#fff;border:1px solid #353846;border-radius:10px;padding:12px 13px;font:16px 'Hind Siliguri',sans-serif;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:115px;resize:vertical}.hint{font-size:12px;color:var(--muted);margin-top:4px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}button{border:0;border-radius:10px;padding:11px 17px;font:600 15px 'Hind Siliguri',sans-serif;cursor:pointer}
-.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#17130a}.secondary{background:#292c37;color:#eee;border:1px solid #414453}.danger{background:#3a2025;color:#ffb5b5;border:1px solid #62333b}
-.status{margin-top:12px;color:var(--muted);font-size:14px;white-space:pre-wrap}.status.ok{color:var(--green)}.status.err{color:var(--red)}
-.login{max-width:420px;margin:8vh auto}.hidden{display:none!important}
-.list{display:grid;gap:10px}.item{background:#0c0e14;border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.item strong{display:block;font-size:16px}.meta{color:var(--muted);font-size:12px;word-break:break-all}.itembuttons{display:flex;gap:7px;flex-wrap:wrap}.itembuttons button{padding:7px 12px;font-size:13px}
-#app{display:none}.notice{font-size:13px;color:var(--muted);margin-top:8px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.card{padding:15px}.top{align-items:flex-start}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <section id="loginBox" class="card login">
-    <div class="brand">CREATE A MOMENT <span>тАв MAKE IT MEMORABLE</span></div>
-    <h1>ЁЯОБ Greeting Maker</h1>
-    <p class="sub">Premium Admin Studio тАФ ржЖржкржирж╛рж░ рж╢рзБржнрзЗржЪрзНржЫрж╛ рждрзИрж░рж┐ ржУ ржкрж░рж┐ржЪрж╛рж▓ржирж╛ ржХрж░рзБржи</p>
-    <div class="field" style="margin-top:18px"><label for="email">ржЕрзНржпрж╛ржбржорж┐ржи ржЗржорзЗржЗрж▓</label><input id="email" type="email" autocomplete="username" placeholder="ржЖржкржирж╛рж░ ржЗржорзЗржЗрж▓"></div>
-    <div class="field" style="margin-top:12px"><label for="password">ржкрж╛рж╕ржУржпрж╝рж╛рж░рзНржб</label><input id="password" type="password" autocomplete="current-password" placeholder="ржкрж╛рж╕ржУржпрж╝рж╛рж░рзНржб"></div>
-    <div class="actions"><button class="primary" id="loginBtn">рж▓ржЧржЗржи</button></div>
-    <div id="loginStatus" class="status"></div>
-  </section>
-
-  <main id="app">
-    <header class="top">
-      <div><div class="brand">CREATE A MOMENT <span>тАв MAKE IT MEMORABLE</span></div><h1>ЁЯОБ Greeting Maker</h1><p class="sub">Premium Admin Studio тАФ рж╢рзБржнрзЗржЪрзНржЫрж╛ рждрзИрж░рж┐ ржУ ржкрж░рж┐ржЪрж╛рж▓ржирж╛</p></div>
-      <button class="secondary" id="logoutBtn">рж▓ржЧржЖржЙржЯ</button>
-    </header>
-
-    <section class="card">
-      <h2>тЬи ржирждрзБржи рж╢рзБржнрзЗржЪрзНржЫрж╛ рждрзИрж░рж┐ / рж╕ржорзНржкрж╛ржжржирж╛</h2>
-      <form id="greetingForm">
-        <input id="docId" type="hidden">
-        <div class="grid">
-          <div class="field"><label for="theme">рж╢рзБржнрзЗржЪрзНржЫрж╛рж░ ржзрж░ржи</label><select id="theme">
-            <option value="birthday">ЁЯОВ ржЬржирзНржоржжрж┐ржи</option><option value="anniversary">ЁЯТЦ ржмрж┐ржмрж╛рж╣ ржмрж╛рж░рзНрж╖рж┐ржХрзА</option><option value="success">ЁЯПЖ рж╕рж╛ржлрж▓рзНржп ржУ ржЕржнрж┐ржиржирзНржжржи</option><option value="festival">ЁЯкФ ржЙрзОрж╕ржм</option><option value="emotional">ЁЯТМ ржЖржмрзЗржЧ ржУ ржнрж╛рж▓рзЛржмрж╛рж╕рж╛</option><option value="luxury">тЬи Luxury Black &amp; Gold</option><option value="universe">ЁЯММ Dream &amp; Universe</option><option value="custom">ЁЯОи Custom</option>
-          </select></div>
-          <div class="field"><label for="eventLabel">ржЕржирзБрж╖рзНржарж╛ржирзЗрж░ ржкрж░рж┐ржЪрж┐рждрж┐</label><input id="eventLabel" placeholder="ржпрзЗржоржи: рж╢рзБржн ржЬржирзНржоржжрж┐ржи"></div>
-          <div class="field wide"><label for="title">рж╢рзБржнрзЗржЪрзНржЫрж╛рж░ рж╢рж┐рж░рзЛржирж╛ржо</label><input id="title" required placeholder="рж╢рзБржн ржЬржирзНржоржжрж┐ржи, ржкрзНрж░рж┐ржпрж╝ ржмржирзНржзрзБ!"></div>
-          <div class="field"><label for="recipientName">ржкрзНрж░рж╛ржкржХрзЗрж░ ржирж╛ржо</label><input id="recipientName" placeholder="ржпрж╛рж░ ржЬржирзНржп рж╢рзБржнрзЗржЪрзНржЫрж╛"></div>
-          <div class="field"><label for="senderName">ржкрзНрж░рзЗрж░ржХрзЗрж░ ржирж╛ржо</label><input id="senderName" placeholder="ржЖржкржирж╛рж░ ржирж╛ржо"></div>
-          <div class="field wide"><label for="photoUrl">ржкрзНрж░рж╛ржкржХрзЗрж░ ржЫржмрж┐ URL</label><input id="photoUrl" type="url" placeholder="https://..."><div class="hint">ржЫржмрж┐рж░ рж╕рж░рж╛рж╕рж░рж┐ public image link ржжрж┐ржиред</div></div>
-          <div class="field wide"><label for="message">рж╢рзБржнрзЗржЪрзНржЫрж╛ ржмрж╛рж░рзНрждрж╛</label><textarea id="message" required placeholder="ржЖржкржирж╛рж░ ржоржирзЗрж░ ржХржерж╛ рж▓рж┐ржЦрзБржи..."></textarea></div>
-          <div class="field"><label for="signature">рж╢рзЗрж╖рзЗрж░ рж╕рзНржмрж╛ржХрзНрж╖рж░</label><input id="signature" placeholder="ржнрж╛рж▓рзЛржмрж╛рж╕рж╛ ржУ рж╢рзБржнржХрж╛ржоржирж╛ржпрж╝"></div>
-          <div class="field"><label for="musicUrl">ржмрзНржпрж╛ржХржЧрзНрж░рж╛ржЙржирзНржб ржорж┐ржЙржЬрж┐ржХ MP3 URL</label><input id="musicUrl" type="url" placeholder="https://...mp3"></div>
-          <div class="field wide"><label for="galleryUrls">ржЧрзНржпрж╛рж▓рж╛рж░рж┐рж░ ржЫржмрж┐ URL (ржкрзНрж░рждрж┐ рж▓рж╛ржЗржирзЗ ржПржХржЯрж┐)</label><textarea id="galleryUrls" placeholder="https://image1.jpg&#10;https://image2.jpg"></textarea></div>
-          <div class="field"><label for="bgColor">Background Color</label><input id="bgColor" type="color" value="#09090f"></div>
-          <div class="field"><label for="textColor">Text Color</label><input id="textColor" type="color" value="#f5f0e6"></div>
-          <div class="field"><label for="accentColor">Accent Color</label><input id="accentColor" type="color" value="#d6b36a"></div>
-          <div class="field"><label for="statusSelect">Publish Status</label><select id="statusSelect"><option value="published">Published тАФ ржкрзНрж░ржХрж╛рж╢рж┐ржд</option><option value="draft">Draft тАФ ржЦрж╕ржбрж╝рж╛</option></select></div>
-          <div class="field"><label for="expiresAt">ржорзЗржпрж╝рж╛ржж рж╢рзЗрж╖рзЗрж░ рждрж╛рж░рж┐ржЦ (ржРржЪрзНржЫрж┐ржХ)</label><input id="expiresAt" type="date"></div>
-        </div>
-        <div class="actions"><button class="primary" type="submit" id="saveBtn">ЁЯТ╛ рж╕ржВрж░ржХрзНрж╖ржг / ржкрзНрж░ржХрж╛рж╢</button><button class="secondary" type="button" id="newBtn">я╝Л ржирждрзБржи рж╢рзБржнрзЗржЪрзНржЫрж╛</button></div>
-        <div id="formStatus" class="status"></div>
-      </form>
-    </section>
-
-    <section class="card">
-      <h2>ЁЯУЪ ржкрзНрж░ржХрж╛рж╢рж┐ржд ржУ рж╕ржВрж░ржХрзНрж╖рж┐ржд рж╢рзБржнрзЗржЪрзНржЫрж╛</h2>
-      <p class="notice">ржкрзБрж░рзЛржирзЛ рж╢рзБржнрзЗржЪрзНржЫрж╛ржЧрзБрж▓рзЛ рждрж╛ржжрзЗрж░ ржЖржЧрзЗрж░ ID ржУ рж╢рзЗржпрж╝рж╛рж░ рж▓рж┐ржВржХрж╕рж╣ ржПржЦрж╛ржирзЗ ржерж╛ржХржмрзЗред</p>
-      <div class="actions"><button class="secondary" id="refreshBtn">тЖ╗ рждрж╛рж▓рж┐ржХрж╛ рж░рж┐ржлрзНрж░рзЗрж╢</button></div>
-      <div id="listStatus" class="status"></div><div id="greetingList" class="list"></div>
-    </section>
-  </main>
-</div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, getDocs, doc, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAKBHz-ARA1Jk5_bajoXVbZ8AxOkV62cY",
-  authDomain: "rakesh-greeting-maker.firebaseapp.com",
-  projectId: "rakesh-greeting-maker",
-  storageBucket: "rakesh-greeting-maker.firebasestorage.app",
-  messagingSenderId: "413451969011",
-  appId: "1:413451969011:web:a5fae3d648b2798a1f3286",
-  measurementId: "G-4CYGTV2WCZ"
-};
-const appFirebase=initializeApp(firebaseConfig), auth=getAuth(appFirebase), db=getFirestore(appFirebase);
-const $=id=>document.getElementById(id);
-function msg(el,text,type=""){el.textContent=text;el.className="status "+type}
-onAuthStateChanged(auth,user=>{if(user){$("loginBox").classList.add("hidden");$("app").style.display="block";loadGreetings()}else{$("loginBox").classList.remove("hidden");$("app").style.display="none"}});
-$("loginBtn").addEventListener("click",async()=>{msg($("loginStatus"),"рж▓ржЧржЗржи рж╣ржЪрзНржЫрзЗтАж");try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);msg($("loginStatus"),"рж▓ржЧржЗржи рж╕ржлрж▓","ok")}catch(e){msg($("loginStatus"),"рж▓ржЧржЗржи рж╣ржпрж╝ржирж┐: "+e.message,"err")}});
-$("logoutBtn").addEventListener("click",()=>signOut(auth));
-$("greetingForm").addEventListener("submit",async e=>{e.preventDefault();if(!auth.currentUser){msg($("formStatus"),"ржЖржЧрзЗ рж▓ржЧржЗржи ржХрж░рзБржи","err");return}
-const id=$("docId").value||crypto.randomUUID();
-const data={theme:$("theme").value,eventLabel:$("eventLabel").value.trim(),title:$("title").value.trim(),recipientName:$("recipientName").value.trim(),photoUrl:$("photoUrl").value.trim(),message:$("message").value.trim(),senderName:$("senderName").value.trim(),signature:$("signature").value.trim(),musicUrl:$("musicUrl").value.trim(),galleryUrls:$("galleryUrls").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),bgColor:$("bgColor").value,textColor:$("textColor").value,accentColor:$("accentColor").value,status:$("statusSelect").value,expiresAt:$("expiresAt").value||"",updatedAt:serverTimestamp(),createdBy:auth.currentUser.email};
-try{await setDoc(doc(db,"greetings",id),data,{merge:true});msg($("formStatus"),"рж╕ржВрж░ржХрзНрж╖ржг рж╕ржлрж▓! рж╢рзБржнрзЗржЪрзНржЫрж╛рж░ ID: "+id,"ok");$("docId").value=id;await loadGreetings()}catch(err){msg($("formStatus"),"рж╕ржВрж░ржХрзНрж╖ржг рж╣ржпрж╝ржирж┐: "+err.message,"err")}});
-$("newBtn").addEventListener("click",()=>{$("greetingForm").reset();$("docId").value="";$("bgColor").value="#09090f";$("textColor").value="#f5f0e6";$("accentColor").value="#d6b36a";msg($("formStatus"),"ржирждрзБржи рж╢рзБржнрзЗржЪрзНржЫрж╛ рждрзИрж░рж┐ ржХрж░рждрзЗ ржкрзНрж░рж╕рзНрждрзБржд")});
-$("refreshBtn").addEventListener("click",loadGreetings);
-async function loadGreetings(){msg($("listStatus"),"рждрж╛рж▓рж┐ржХрж╛ рж▓рзЛржб рж╣ржЪрзНржЫрзЗтАж");$("greetingList").innerHTML="";try{const snap=await getDocs(collection(db,"greetings"));if(snap.empty){msg($("listStatus"),"ржПржЦржиржУ ржХрзЛржирзЛ рж╢рзБржнрзЗржЪрзНржЫрж╛ ржирзЗржЗ");return}msg($("listStatus"),"ржорзЛржЯ "+snap.size+"ржЯрж┐ рж╢рзБржнрзЗржЪрзНржЫрж╛","ok");snap.forEach(s=>{const d=s.data(),item=document.createElement("div");item.className="item";const info=document.createElement("div"),title=document.createElement("strong"),meta=document.createElement("div");title.textContent=d.title||"рж╢рж┐рж░рзЛржирж╛ржо ржирзЗржЗ";meta.className="meta";meta.textContent=(d.status||"draft")+" | ID: "+s.id;info.append(title,meta);const buttons=document.createElement("div");buttons.className="itembuttons";const edit=document.createElement("button");edit.className="secondary";edit.textContent="рж╕ржорзНржкрж╛ржжржирж╛";edit.onclick=()=>fillForm(s.id,d);const link=document.createElement("button");link.className="secondary";link.textContent="рж▓рж┐ржВржХ";link.onclick=()=>{const url=location.origin+location.pathname.replace("admin.html","index.html")+"?id="+encodeURIComponent(s.id);navigator.clipboard?.writeText(url);prompt("рж╢рзБржнрзЗржЪрзНржЫрж╛рж░ рж▓рж┐ржВржХ ржХржкрж┐ ржХрж░рзБржи:",url)};const del=document.createElement("button");del.className="danger";del.textContent="ржорзБржЫрзБржи";del.onclick=async()=>{if(confirm("ржПржЗ рж╢рзБржнрзЗржЪрзНржЫрж╛ржЯрж┐ ржорзБржЫрзЗ ржлрзЗрж▓ржмрзЗржи?")){try{await deleteDoc(doc(db,"greetings",s.id));await loadGreetings()}catch(e){msg($("listStatus"),"ржорзБржЫрждрзЗ рж╕ржорж╕рзНржпрж╛: "+e.message,"err")}}};buttons.append(edit,link,del);item.append(info,buttons);$("greetingList").append(item)})}catch(e){msg($("listStatus"),"рждрж╛рж▓рж┐ржХрж╛ рж▓рзЛржб рж╣ржпрж╝ржирж┐: "+e.message,"err")}}
-function fillForm(id,d){$("docId").value=id;for(const k of ["theme","eventLabel","title","recipientName","photoUrl","message","senderName","signature","musicUrl","bgColor","textColor","accentColor","statusSelect","expiresAt"]){const key=k==="statusSelect"?"status":k;if(d[key]!==undefined&&d[key]!==null){$(k).value=k==="statusSelect"?d[key]:d[key]}}$("galleryUrls").value=Array.isArray(d.galleryUrls)?d.galleryUrls.join("\n"):"";msg($("formStatus"),"ржПржбрж┐ржЯ ржорзЛржб: "+id,"ok");window.scrollTo({top:0,behavior:"smooth"})}
-</script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>অ্যাডমিন স্টুডিও — Greeting Maker</title>
+    <meta
+      name="description"
+      content="Greeting Maker অ্যাডমিন স্টুডিও — নিরাপদভাবে শুভেচ্ছা তৈরি, সম্পাদনা, প্রকাশ ও পরিচালনা করুন।"
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#09090d" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/main-DbAnKLSb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-BfMmChQX.css">
+  </head>
+  <body class="bg-[#09090d] text-[#f5f0e6] antialiased selection:bg-[#d6b36a]/30 selection:text-[#f5f0e6]">
+    <div id="root"></div>
+  </body>
 </html>

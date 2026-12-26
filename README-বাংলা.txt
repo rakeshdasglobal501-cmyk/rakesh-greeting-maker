@@ -1,19 +1,115 @@
-ADVANCED GREETING MAKER — ধাপে ধাপে
+GREETING MAKER — সম্পূর্ণ ব্যবহার, আপলোড ও সেটআপ নির্দেশিকা
+================================================================
 
-এই প্রজেক্টে আলাদা আলাদা greeting document, Admin login, draft/publish, edit/delete, photo/audio upload, custom theme এবং public greeting link আছে। পাবলিক লিংক: index.html?id=GREETING_ID
+এই ZIP ফাইলে আপনার বিদ্যমান Firebase প্রজেক্ট (rakesh-greeting-maker)
+এবং পূর্বের তিনটি শুভেচ্ছা ID সম্পূর্ণ অক্ষত রেখেই পুরো ওয়েবসাইটটি
+মেরামত ও প্রস্তুত করে দেওয়া হয়েছে।
 
-১. Firebase Console: https://console.firebase.google.com/ এ নতুন project তৈরি করুন।
-২. Project Settings > General > Your apps > Web app তৈরি করে config নিন।
-৩. index.html ও admin.html ফাইলে firebaseConfig-এর YOUR_API_KEY, YOUR_PROJECT, YOUR_SENDER_ID, YOUR_APP_ID ইত্যাদি আপনার config দিয়ে বদলান।
-৪. Authentication > Sign-in method > Email/Password চালু করুন। Users-এ নিজের admin email/password যোগ করুন।
-৫. Firestore Database তৈরি করুন। Rules-এ firestore.rules পেস্ট করুন; YOUR_ADMIN_EMAIL আপনার admin email দিয়ে বদলে Publish করুন।
-৬. Storage চালু করুন। storage.rules-এ একই admin email বসিয়ে Publish করুন। Storage-এর বর্তমান প্ল্যান/বিলিং শর্ত Firebase Console-এ যাচাই করুন; ফ্রি সীমা/উপলভ্যতা পরিবর্তন হতে পারে।
-৭. GitHub-এ repository তৈরি করে index.html, admin.html আপলোড করুন। Settings > Pages > Deploy from a branch > main > root > Save।
-৮. Firebase Authentication Settings > Authorized domains-এ আপনার GitHub Pages domain যুক্ত আছে কি না দেখুন।
-৯. admin.html খুলে লগইন করুন। Create greeting-এ তথ্য দিন, Publish করুন, Copy Link চাপুন। শেয়ার করা লিংক হবে index.html?id=uniqueID।
+সংরক্ষিত পুরোনো শুভেচ্ছা ID সমূহ (কোনোটিই মুছা বা পরিবর্তন করা হয়নি):
+- 16bad569-482a-4fd6-ad5f-2d9c39286b9d
+- bd2f6232-a239-4d02-9360-ae25b54d9948
+- 8819e795-b2a3-485f-81a2-e7561c4ee8d4
 
-নোট:
-- Firestore Rules-এ expiry date-এর তুলনা আপনার Firebase পরিবেশে উপযুক্তভাবে যাচাই করে নিন; প্রয়োজনে expiresAt-কে Timestamp হিসেবে সংরক্ষণ ও Rules/পাবলিক লোডারে server-side validation যোগ করুন।
-- Public frontend-এ Firebase config থাকা স্বাভাবিক; security rules-ই আসল সুরক্ষা।
-- এই starter code-এ expiry display/access logic সাধারণ রাখা হয়েছে। production ব্যবহারের আগে Rules পরীক্ষা করুন।
-- GitHub Pages-এ URL-এর query string কাজ করে, তাই আলাদা folder ছাড়াই প্রতিটি greeting link আলাদা।
+
+১. ZIP ফাইলের ভেতরে কী কী আছে?
+----------------------------------------------------------------
+- index.html        : মূল পাবলিক শুভেচ্ছা ওয়েবসাইট (ব্যক্তিগত লিংকসহ)
+- admin.html        : Luxury Black & Gold অ্যাডমিন ড্যাশবোর্ড
+- assets/           : ডিজাইন, কোড ও সব ৫টি থিমের ব্যাকগ্রাউন্ড ছবি
+- firestore.rules   : নিরাপদ Firestore Security Rules (আপনার ইমেইলসহ)
+- storage.rules     : ঐচ্ছিক Firebase Storage Rules (আপনার ইমেইলসহ)
+- .nojekyll         : GitHub Pages-এ সব ফাইল সঠিকভাবে চালু রাখার জন্য
+- README-বাংলা.txt  : এই সহজ বাংলা নির্দেশিকা
+- README.md         : প্রজেক্টের সংক্ষিপ্ত পরিচিতি
+
+কোনো Node.js, npm, বা বিল্ড প্রক্রিয়ার দরকার নেই!
+ZIP খুলে সরাসরি GitHub-এ আপলোড করলেই ওয়েবসাইট চালু হয়ে যাবে।
+
+
+২. কী কী সমস্যা ঠিক করা হয়েছে?
+----------------------------------------------------------------
+- admin.html-এর ভুল Firebase API Key ঠিক করে index.html-এর সঠিক Key বসানো হয়েছে।
+- admin.html-এর ভেঙে যাওয়া সব বাংলা লেখা সঠিক UTF-8 বাংলায় ঠিক করা হয়েছে।
+- গ্যালারির ছবির অমিল (memoryUrls ও galleryUrls) সমাধান করা হয়েছে — এখন দুটোই সমর্থন করে।
+- "ভালোবাসা ও আবেগ" থিমের অমিল (emotional ও love) ঠিক করা হয়েছে।
+- অ্যাডমিন প্যানেলে "ব্যক্তিগত চিঠি" (letter) ফিল্ডটি ফিরিয়ে আনা হয়েছে।
+- লাইভ প্রিভিউ, এক ক্লিকে প্রকাশ/অপ্রকাশিত বাটন, খোঁজা ও ফিল্টার, এবং নিরাপদ মুছে ফেলার
+  নিশ্চিতকরণ যুক্ত করা হয়েছে।
+- firestore.rules এবং storage.rules-এ YOUR_ADMIN_EMAIL পরিবর্তন করে
+  rakeshdas2028@gmail.com বসানো হয়েছে এবং মেয়াদ যাচাইয়ের নিয়ম ঠিক করা হয়েছে।
+- সাধারণ দর্শক পুরো শুভেচ্ছা তালিকা দেখতে পারবে না; কেবল সঠিক লিংক দিয়ে প্রকাশিত ও
+  মেয়াদ থাকা শুভেচ্ছাই দেখতে পারবে।
+
+
+৩. GitHub-এ আপলোড ও লাইভ করার সহজ ধাপ
+----------------------------------------------------------------
+ধাপ ক: আপনার কম্পিউটার বা ফোনে ZIP ফাইলটি আনজিপ (Extract) করুন।
+
+ধাপ খ: ব্রাউজারে আপনার GitHub রিপোজিটরি খুলুন:
+       https://github.com/rakeshdasglobal501-cmyk/rakesh-greeting-maker
+
+ধাপ গ: "Add file" → "Upload files" বাটনে ক্লিক করুন।
+
+ধাপ ঘ: আনজিপ করা ফোল্ডারের ভেতরের সব ফাইল ও assets ফোল্ডার একসাথে সিলেক্ট করে
+       আপলোড করুন:
+       (index.html, admin.html, assets, firestore.rules, storage.rules,
+        .nojekyll, README-বাংলা.txt, README.md)
+
+ধাপ ঙ: নিচে গিয়ে "Commit changes" বাটনে ক্লিক করুন।
+       (পুরোনো index.html ও admin.html প্রতিস্থাপন হয়ে যাবে; Firebase-এ থাকা
+        আপনার কোনো শুভেচ্ছা ডেটা মুছে যাবে না!)
+
+ধাপ চ: GitHub রিপোজিটরির Settings → Pages-এ যান:
+       - Source: "Deploy from a branch"
+       - Branch: "main" এবং folder: "/ (root)"
+       - Save বাটনে ক্লিক করুন।
+
+১–২ মিনিট পর আপনার সাইট লাইভ হয়ে যাবে:
+- মূল ওয়েবসাইট:
+  https://rakeshdasglobal501-cmyk.github.io/rakesh-greeting-maker/
+- অ্যাডমিন ড্যাশবোর্ড:
+  https://rakeshdasglobal501-cmyk.github.io/rakesh-greeting-maker/admin.html
+- উদাহরণ শুভেচ্ছা লিংক:
+  https://rakeshdasglobal501-cmyk.github.io/rakesh-greeting-maker/?id=GREETING_ID
+
+
+৪. Firebase Console-এ একবারই যা করতে হবে
+----------------------------------------------------------------
+ক) Firestore Security Rules আপডেট করুন:
+   ১. https://console.firebase.google.com/ খুলুন।
+   ২. rakesh-greeting-maker প্রজেক্টটি নির্বাচন করুন।
+   ৩. বাম মেনু থেকে "Firestore Database" → "Rules" ট্যাবে যান।
+   ৪. এই ZIP-এর "firestore.rules" ফাইলের পুরো লেখা কপি করে পেস্ট করুন।
+   ৫. "Publish" বাটনে ক্লিক করুন।
+
+খ) Authorized Domains যাচাই করুন:
+   ১. বাম মেনু থেকে "Authentication" → "Settings" → "Authorized domains"-এ যান।
+   ২. তালিকাতে নিচের ডোমেইনটি আছে কি না নিশ্চিত করুন:
+      rakeshdasglobal501-cmyk.github.io
+   ৩. না থাকলে "Add domain" দিয়ে যুক্ত করুন।
+
+
+৫. ছবি ও ব্যাকগ্রাউন্ড মিউজিক (সম্পূর্ণ বিনামূল্যে)
+----------------------------------------------------------------
+গুরুত্বপূর্ণ তথ্য: আপনার Firebase প্রজেক্টে বর্তমানে Firebase Storage চালু করা নেই
+(নতুন প্রজেক্টে Storage চালু করতে সাধারণত Blaze প্ল্যান প্রয়োজন হয়)। তাই বিনামূল্যে
+(Spark প্ল্যানেই) ব্যবহার করতে:
+
+- ছবির জন্য:
+  ImgBB (https://imgbb.com) বা Postimages (https://postimages.org)-এ ছবি আপলোড
+  করে "Direct Link" কপি করে বসান।
+  অথবা Google Drive-এ ছবি রেখে শেয়ারিং "Anyone with the link" করে লিংক দিন —
+  অ্যাপটি নিজেই সেটি দেখানোর উপযোগী করে নেবে।
+
+- গানের জন্য:
+  শেষে .mp3 থাকা সরাসরি অডিও লিংক ব্যবহার করুন (YouTube বা Spotify লিংক সরাসরি
+  কাজ করে না)। সবচেয়ে সহজ উপায়: আপনার GitHub রিপোজিটরিতে একটি ছোট .mp3 ফাইল
+  আপলোড করে তার সরাসরি লিংক অ্যাডমিন প্যানেলে বসান।
+
+
+৬. নিরাপত্তা সংক্রান্ত নোট
+----------------------------------------------------------------
+- ওয়েবসাইটের কোডে কোনো পাসওয়ার্ড বা গোপন কী সংরক্ষণ করা নেই।
+- Firebase web config পাবলিক ফ্রন্টএন্ডে থাকা স্বাভাবিক; আসল সুরক্ষা দেয় firestore.rules।
+- সবসময় আপনার নির্ধারিত অ্যাডমিন ইমেইল (rakeshdas2028@gmail.com) দিয়ে লগইন করুন।
+- কাউকে আপনার অ্যাডমিন পাসওয়ার্ড দেবেন না।
